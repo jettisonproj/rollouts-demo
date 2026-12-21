@@ -1,5 +1,6 @@
 # Build the Go application
 FROM golang:1.27.1 AS build
+ARG GOPROXY
 
 WORKDIR /workspace
 
@@ -12,6 +13,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
 
 # Unit test
 FROM build AS test-results
+ARG GOPROXY
 RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
   FORMAT_RESULT="$(gofmt -d -e -s main.go)" && \
   echo "${FORMAT_RESULT}" && \
